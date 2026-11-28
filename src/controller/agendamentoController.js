@@ -51,7 +51,7 @@ export default class agendamentoController {
 
         try {
 
-            const query = "SELECT * FROM agendamento";
+            const query = "SELECT a.*, m.id_medico, m.nome AS nome_medico, p.nome AS nome_paciente FROM agendamento a JOIN horario h ON h.id_horario = a.fk_id_horario JOIN medico m ON m.id_medico = h.id_medico JOIN paciente p ON p.id_paciente = a.fk_id_paciente";
 
             connect.query(query, (err, results) => {
 
@@ -83,7 +83,7 @@ export default class agendamentoController {
                 return res.status(400).json({ error: "O ID do agendamento deve ser informado." });
             }
 
-            const query = "SELECT * FROM agendamento WHERE id_agendamento = ?";
+            const query = "SELECT a.*, m.id_medico, m.nome AS nome_medico, p.nome AS nome_paciente FROM agendamento a JOIN horario h ON h.id_horario = a.fk_id_horario JOIN medico m ON m.id_medico = h.id_medico JOIN paciente p ON p.id_paciente = a.fk_id_paciente WHERE a.id_agendamento = ?";
 
             connect.query(query, [id], (err, results) => {
 
