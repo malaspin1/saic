@@ -5,6 +5,7 @@ import pacienteController from "../controller/pacienteController.js";
 import medicoController from "../controller/medicoController.js";
 import unidadesController from "../controller/unidadesController.js";
 import agendamentoController from "../controller/agendamentoController.js";
+import horarioController from "../controller/horarioController.js";
 
 const router = express.Router();
 
@@ -46,5 +47,13 @@ router.get("/agendamentos", agendamentoController.getAllAgendamentos);
 router.get("/agendamentos/:id", agendamentoController.getAgendamentoById);
 router.put("/agendamentos/:id", agendamentoController.updateAgendamento);
 router.delete("/agendamentos/:id", agendamentoController.deleteAgendamento);
+
+// ROTAS DE HORÁRIOS
+
+router.post("/horario", horarioController.createHorario);
+router.get("/horario", horarioController.getAllHorarios);
+router.get("/horario/:id", horarioController.getHorarioById);
+router.put("/horario/:id", horarioController.updateHorario);
+router.delete("/horario/:id", horarioController.deleteHorario);
 
 export default router;

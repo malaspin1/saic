@@ -1,8 +1,11 @@
 import connect from "../db/connect.js";
+import bcrypt from "bcrypt";
+
+const SALT_ROUNDS = 10;
 
 export default class medicoController {
 
-    static createMedico(req, res) {
+    static async createMedico(req, res) {
         const { nome, cpf, email, dataNascimento, telefone, senha, crm } = req.body;
 
         if (!nome || !cpf || !email || !dataNascimento || !telefone || !senha || !crm) {
@@ -43,6 +46,8 @@ export default class medicoController {
 
         const dataSQL = ano + "-" + partesData[1] + "-" + partesData[0];
 
+        const senhaHash = await bcrypt.hash(senha, SALT_ROUNDS);
+
         const queryVerificar = "SELECT id_medico FROM medico WHERE cpf = ? OR email = ? OR telefone = ? OR crm = ?";
 
         connect.query(queryVerificar, [cpf, email, telefone, crm], (err, results) => {
@@ -56,13 +61,48 @@ export default class medicoController {
 
             const query = "INSERT INTO medico (nome, cpf, email, data_nascimento, telefone, data_cadastro, senha, crm) VALUES (?, ?, ?, ?, ?, CURDATE(), ?, ?)";
 
-            connect.query(query, [nome, cpf, email, dataSQL, telefone, senha, crm], (err) => {
+            connect.query(query, [nome, cpf, email, dataSQL, telefone, senhaHash, crm], (err) => {
                 if (err) {
                     console.log(err);
                     return res.status(500).json({ error: "Erro interno do servidor." });
                 }
                 return res.status(201).json({ message: "Médico cadastrado com sucesso." });
             });
+        });
+    }
+
+    static async loginMedico(req, res) {
+        const { email, senha } = req.body;
+
+        if (!email || !senha) {
+            return res.status(400).json({ error: "Email e senha são obrigatórios." });
+        }
+
+        const query = "SELECT * FROM medico WHERE email = ?";
+
+        connect.query(query, [email], async (err, results) => {
+            if (err) {
+                console.log(err);
+                return res.status(500).json({ error: "Erro interno do servidor." });
+            }
+            if (results.length === 0) {
+                return res.status(404).json({ error: "Médico não encontrado." });
+            }
+
+            try {
+                const medico = results[0];
+                const senhaCorreta = await bcrypt.compare(senha, medico.senha);
+
+                if (!senhaCorreta) {
+                    return res.status(401).json({ error: "Senha incorreta." });
+                }
+
+                delete medico.senha;
+                return res.status(200).json({ message: "Login realizado com sucesso.", medico });
+            } catch (error) {
+                console.log(error);
+                return res.status(500).json({ error: "Erro interno do servidor." });
+            }
         });
     }
 
