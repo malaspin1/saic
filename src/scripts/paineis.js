@@ -1099,7 +1099,7 @@ const codigos_html = {
                 </button>
             </form>
         </section>
-    </main>`
+    </main>`,
   },
   especialista: {
     inicio: `
@@ -1827,8 +1827,7 @@ const codigos_html = {
         </button>
       </form>
     </section>
-  </main>`
-
+  </main>`,
   },
   unidade: {
     inicio: `
@@ -2519,12 +2518,12 @@ const codigos_html = {
               </div>
             </div>
 
-            <div>
-              <label for="input_descricao" class="input_label">Descrição da unidade:</label>
-              <textarea minlength="5" maxlength="255" class="input-texto" name="descricao_unidade" id="input_descricao"
-                placeholder="Descreva a unidade aqui" required>Hospital geral com atendimento em diversas especialidades.</textarea>
-            </div>
-
+           <div>
+  <label for="input_descricao" class="input_label">Descrição da unidade:</label>
+  <textarea rows="1" style="resize: none; overflow: hidden;" minlength="5" maxlength="255"
+    class="input-texto" name="descricao_unidade" id="input_descricao"
+    placeholder="Descreva a unidade aqui" required>Hospital geral com atendimento em diversas especialidades.</textarea>
+</div>
             <div>
               <label for="input_email" class="input_label">E-mail de acesso:</label>
               <input minlength="5" maxlength="150" class="input-texto" type="email" name="email" id="input_email"
@@ -2588,12 +2587,12 @@ const codigos_html = {
         </button>
       </form>
     </section>
-  </main>`
-  }
+  </main>`,
+  },
 };
 
 function trocarPagina(tipo_painel, destino) {
-  if (tipo_painel == 'paciente') {
+  if (tipo_painel == "paciente") {
     if (destino === "inicio") {
       document.body.innerHTML = codigos_html.paciente.inicio;
     } else if (destino === "consultas_marc") {
@@ -2604,12 +2603,10 @@ function trocarPagina(tipo_painel, destino) {
       document.body.innerHTML = codigos_html.paciente.busca_medico;
 
       inicializarBuscaMedico();
-    }
-    else if (destino === "perfil") {
+    } else if (destino === "perfil") {
       document.body.innerHTML = codigos_html.paciente.perfil;
     }
-  }
-  else if (tipo_painel == 'especialista') {
+  } else if (tipo_painel == "especialista") {
     if (destino === "inicio") {
       document.body.innerHTML = codigos_html.especialista.inicio;
     } else if (destino === "consultas_marc") {
@@ -2620,12 +2617,10 @@ function trocarPagina(tipo_painel, destino) {
       document.body.innerHTML = codigos_html.especialista.unidades;
 
       inicializarBuscaUnidade();
-    }
-    else if (destino === "perfil") {
+    } else if (destino === "perfil") {
       document.body.innerHTML = codigos_html.especialista.perfil;
     }
-  }
-  else if (tipo_painel == 'unidade') {
+  } else if (tipo_painel == "unidade") {
     if (destino === "inicio") {
       document.body.innerHTML = codigos_html.unidade.inicio;
     } else if (destino === "consultas_marc") {
@@ -2636,8 +2631,7 @@ function trocarPagina(tipo_painel, destino) {
       document.body.innerHTML = codigos_html.unidade.medicos;
 
       inicializarBuscaMedicosUnidade();
-    }
-    else if (destino === "perfil") {
+    } else if (destino === "perfil") {
       document.body.innerHTML = codigos_html.unidade.perfil;
     }
   }
@@ -2678,7 +2672,9 @@ function sair() {
   elemento.querySelector(".botao_sair_pop_up").addEventListener("click", () => {
     fecharPopup(elemento, overlay);
 
-    window.location.assign(new URL("pagina_inicial.html", window.location.href).href);
+    window.location.assign(
+      new URL("pagina_inicial.html", window.location.href).href,
+    );
   });
 }
 
